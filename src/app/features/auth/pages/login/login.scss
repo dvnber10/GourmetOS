@@ -1,0 +1,108 @@
+.login-wrapper {
+  display: flex;
+  height: 100vh;
+  background-color: var(--bg-color); 
+  transition: background-color 0.3s ease;
+  text-align: center;
+
+  .control-panel {
+    width: 400px;
+    display: flex;
+    flex-direction: column;
+    padding: 2rem;
+    gap: 2rem;
+    background: var(--bg-color); 
+    color: var(--text-color);
+    box-shadow: 1px 0 3px rgba(0,0,0,0.01);
+    z-index: 2;
+    transition: background 0.1s ease, color 0.3s ease;
+  }
+
+  .brand-panel {
+    flex: 1;
+    background: url('https://images.unsplash.com/photo-1555396273-367ea4eb4db5?q=80&w=1974&auto=format&fit=crop') no-repeat center center;
+    background-size: cover;
+    
+    .glass-overlay {
+      height: 100%;
+      background: linear-gradient(to right, var(--bg-color), transparent);
+      display: flex;
+      align-items: center;
+      padding-left: 10%;
+      
+      .brand-text {
+        color: var(--text-color); // Corregido el -- faltante
+        font-size: 3.5rem;
+        font-weight: 800;
+        span { font-weight: 300; display: block; font-size: 1.5rem; }
+      }
+    }
+  }
+  .divider{
+    margin:  1rem 0;
+  }
+}
+
+// --- ESTE ES EL ÚNICO CAMBIO QUE AÑADIMOS ---
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  
+  .login-logical-wrapper {
+    display: contents; // Esto hace que el <form> no ocupe espacio y use el flex del padre
+  }
+}
+// --------------------------------------------
+
+.analog-view {
+  width: 120px;
+  height: 120px;
+  border: 2px solid var(--primary-color); 
+  border-radius: 50%;
+  position: relative;
+  margin: 10px auto;
+  
+  .hand {
+    position: absolute;
+    bottom: 50%; left: 50%;
+    transform-origin: bottom;
+    background: var(--text-color); 
+    border-radius: 4px;
+  }
+  .hour { width: 4px; height: 30px; }
+  .min { width: 3px; height: 45px; }
+  .sec { width: 1.5px; height: 50px; background: var(--accent-color); } 
+  
+  .center-dot {
+    position: absolute;
+    top: 50%; left: 50%;
+    width: 8px; height: 8px;
+    background: var(--primary-color);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+  }
+}
+
+.digital-view {
+  text-align: center;
+  color: var(--text-color);
+  h1 { font-size: 2.5rem; margin-bottom: 0; }
+  p { opacity: 0.7; }
+}
+
+.full-width { width: 100%; }
+
+.login-btn { 
+  width: 100%;
+  padding: 1rem; 
+  font-weight: bold;  
+  border: solid 1px var(--primary-color); 
+  margin-top: 1rem;
+  margin-bottom: 1rem;
+  transition: all 0.2s ease;
+  
+  &:hover { 
+    background: var(--primary-color) !important; 
+    color: #fff !important; 
+  }
+}

@@ -1,0 +1,21 @@
+<div class="loader-overlay" [class.is-fullscreen]="fullScreen">
+  <div class="loader-card">
+    
+    <div class="icon-wrapper">
+      <div class="pulse-ring"></div>
+      <mat-icon class="main-icon">restaurant</mat-icon>
+      
+      <mat-icon class="sub-icon s1">local_fire_department</mat-icon>
+      <mat-icon class="sub-icon s2">flatware</mat-icon>
+    </div>
+
+    <div class="text-section">
+      <h3>{{ message }}</h3>
+      <div class="progress-track">
+        <div class="progress-fill"></div>
+      </div>
+      <p class="status-tag">Conectando con el servidor...</p>
+    </div>
+
+  </div>
+</div>

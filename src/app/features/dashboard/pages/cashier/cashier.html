@@ -1,0 +1,135 @@
+<div class="cashier-container" [ngClass]="themeService.isDarkMode() ? 'dark-theme' : 'light-theme'">
+  <div *ngIf="isLoading()" class="loading-overlay">
+    <app-loader></app-loader>
+  </div>
+
+  <div *ngIf="!isLoading()" class="content-wrapper">
+    <app-navbar></app-navbar>
+
+    <div class="stepper-content">
+      @if (currentStep() === 1) {
+      <div class="view-step animate-fade">
+        <header class="view-header">
+          <h1>Panel de Caja</h1>
+          <p>Selecciona una mesa ocupada para liquidar la cuenta</p>
+        </header>
+
+        <div class="tables-grid">
+          @for (table of tables(); track table.id) {
+          <div class="table-card" 
+               [class.occupied]="table.status === 'OCCUPIED'" 
+               (click)="goToDetail(table)">
+            <span class="number">{{ table.tableNumber }}</span>
+            <span class="status">
+              {{ table.status === 'OCCUPIED' ? 'CUENTA ACTIVA' : 'MESA LIBRE' }}
+            </span>
+            @if (table.status === 'OCCUPIED') {
+              <mat-icon class="status-icon">receipt_long</mat-icon>
+            }
+          </div>
+          }
+        </div>
+      </div>
+      }
+
+      @if (currentStep() === 2 && selectedOrder(); as order) {
+      <div class="view-step animate-slide">
+        <button class="btn-back" (click)="currentStep.set(1)">
+          <mat-icon>arrow_back</mat-icon> Volver al plano
+        </button>
+
+        <div class="billing-card">
+          <header class="card-header-top">
+            <div class="title-group">
+              <h2>Mesa {{ order.tableNumber }}</h2>
+              <span class="order-count">{{ activeOrders().length }} órdenes agrupadas</span>
+            </div>
+            
+            @if (order.hasPendingComandas) {
+              <div class="pending-badge">
+                <mat-icon>warning</mat-icon> 
+                PLATOS EN PREPARACIÓN
+              </div>
+            } @else {
+              <div class="ready-badge">
+                <mat-icon>check_circle</mat-icon> 
+                TODO SERVIDO
+              </div>
+            }
+          </header>
+
+          <div class="items-list">
+            <div class="list-header">
+              <span>Cant.</span>
+              <span>Producto</span>
+              <span>Subtotal</span>
+            </div>
+            @for (item of order.items; track $index) {
+            <div class="billing-item">
+              <span class="qty">{{ item.quantity }}x</span>
+              <span class="name">{{ item.productName }}</span>
+              <span class="price">{{ (item.price * item.quantity) | currency }}</span>
+            </div>
+            }
+          </div>
+
+          <div class="total-row-display">
+            <div class="total-label">
+              <span>TOTAL A COBRAR:</span>
+              <small>Impuestos incluidos</small>
+            </div>
+            <span class="amount">{{ order.total | currency }}</span>
+          </div>
+
+          <div class="action-buttons-group">
+            <button class="btn-secondary-action" (click)="goTotable(order.tableId)">
+              <mat-icon>add_shopping_cart</mat-icon> ADICIONAR PEDIDO
+            </button>
+
+            <button class="btn-primary-action" 
+                    [class.btn-warning]="order.hasPendingComandas"
+                    (click)="openPaymentModal(paymentDialog)">
+              <mat-icon>point_of_sale</mat-icon> FINALIZAR Y COBRAR
+            </button>
+          </div>
+        </div>
+      </div>
+      }
+    </div>
+  </div>
+</div>
+
+<ng-template #paymentDialog>
+  <div class="modal-payment" [ngClass]="themeService.isDarkMode() ? 'dark-theme' : 'light-theme'">
+    <h2 mat-dialog-title>Procesar Pago - Mesa {{ selectedOrder()?.tableNumber }}</h2>
+    
+    <mat-dialog-content>
+      <div class="modal-summary">
+        <span class="label">Total Neto:</span>
+        <div class="modal-total">{{ selectedOrder()?.total | currency }}</div>
+      </div>
+      
+      <p class="method-instruction">Seleccione el método de pago para cerrar las órdenes:</p>
+
+      <div class="methods-grid-modal">
+        @for (method of paymentMethods(); track method) {
+          <button class="method-btn" (click)="completePayment(method)">
+            <mat-icon>{{ getMethodIcon(method) }}</mat-icon>
+            {{ method | uppercase }}
+          </button>
+        } @empty {
+          <button class="method-btn" (click)="completePayment('Cash')">
+            <mat-icon>payments</mat-icon> EFECTIVO
+          </button>
+          <button class="method-btn" (click)="completePayment('Card')">
+            <mat-icon>credit_card</mat-icon> TARJETA
+          </button>
+        }
+      </div>
+    </mat-dialog-content>
+
+    <mat-dialog-actions align="end">
+      <button mat-button mat-dialog-close color="warn">CANCELAR</button>
+    </mat-dialog-actions>
+  </div>
+</ng-template>

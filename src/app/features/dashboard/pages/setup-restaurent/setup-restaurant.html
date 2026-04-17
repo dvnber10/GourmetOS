@@ -1,0 +1,42 @@
+<div class="setup-wrapper">
+  <div class="container">
+    
+    <button mat-button class="back-link" (click)="goBack()">
+      <mat-icon>arrow_back</mat-icon>
+      Volver al panel
+    </button>
+
+    <mat-card class="setup-card admin-fade">
+      <header>
+        <div class="icon-circle">
+          <mat-icon>add_business</mat-icon>
+        </div>
+        <h1>Nuevo Restaurante</h1>
+        <p>Define el nombre y ubicación de tu nueva sede.</p>
+      </header>
+
+      <form [formGroup]="restaurantForm" (ngSubmit)="onSubmit()">
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Nombre Comercial</mat-label>
+          <input matInput formControlName="name" placeholder="Ej: Gourmet Central">
+          <mat-icon matSuffix>store</mat-icon>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Dirección Física</mat-label>
+          <input matInput formControlName="address" placeholder="Calle 45 #10-20">
+          <mat-icon matSuffix>location_on</mat-icon>
+        </mat-form-field>
+
+        <div class="form-actions">
+          <button mat-flat-button color="primary" type="submit" 
+                  [disabled]="restaurantForm.invalid || isLoading()" 
+                  class="submit-btn">
+            <mat-icon *ngIf="!isLoading()">check</mat-icon>
+            {{ isLoading() ? 'CREANDO...' : 'FINALIZAR REGISTRO' }}
+          </button>
+        </div>
+      </form>
+    </mat-card>
+  </div>
+</div>

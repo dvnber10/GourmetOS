@@ -1,0 +1,45 @@
+<mat-toolbar class="navbar-container">
+    <div class="brand-section">
+        <div class="logo-circle">
+            <mat-icon>restaurant</mat-icon>
+        </div>
+        <span class="brand-name">RESTAURANT<span class="highlight">PRO</span></span>
+    </div>
+
+    <span class="spacer"></span>
+    <button mat-icon-button (click)="themeService.toggleTheme()">
+        <mat-icon>{{ themeService.isDarkMode() ? 'light_mode' : 'dark_mode' }}</mat-icon>
+    </button>
+
+    <div class="user-section">
+        <div class="user-text">
+            <span class="name">{{ userName() }}</span>
+            <span class="role">{{ userRole() }}</span>
+        </div>
+
+        <button mat-button [matMenuTriggerFor]="userMenu" class="profile-button">
+            <div class="avatar-circle">
+                {{ userInitial() }}
+            </div>
+            <mat-icon>expand_more</mat-icon>
+        </button>
+
+        <mat-menu #userMenu="matMenu" xPosition="before" class="styled-menu">
+            <div class="menu-header">
+                <p class="menu-user-name">{{ userName() }}</p>
+                <p class="menu-user-email">Conectado ahora</p>
+            </div>
+            <mat-divider></mat-divider>
+
+            <button mat-menu-item>
+                <mat-icon>settings</mat-icon>
+                <span>Configuración</span>
+            </button>
+
+            <button mat-menu-item (click)="logout()" class="logout-btn">
+                <mat-icon color="warn">logout</mat-icon>
+                <span class="warn-text">Cerrar Sesión</span>
+            </button>
+        </mat-menu>
+    </div>
+</mat-toolbar>

@@ -1,1 +1,38 @@
-/* You can add global styles to this file, and also import other style files */
+// Definición de variables globales (CSS Variables)
+:root {
+  --primary-color: rgb(119, 156, 171); // Azul índigo
+  --accent-color: rgb(50, 222, 138); // verde esmeralda
+  --bg-color: rgb(162, 232, 221);
+  --card-bg: rgb(53, 82, 74);
+  --text-color: rgb(98, 124, 133);
+}
+
+// Clase para el modo oscuro
+.dark-theme {
+  --primary-color: #38bdf8;        // Cyan vibrante
+  --accent-color: #10b981;         // Esmeralda
+  --bg-color: #0f172a;             // Slate 900 (Azul muy oscuro)
+  --card-bg: #1e293b;              // Slate 800 (Fondo de tarjetas)
+  --border-color: rgba(255, 255, 255, 0.1);
+  --text-color: #f8fafc;           // Slate 50 (Casi blanco)
+
+  // Sombras específicas para modo oscuro
+  --shadow-color: rgba(0, 0, 0, 0.4);
+
+  color-scheme: dark;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  font-family: 'Inter', sans-serif; // Recomendado para este estilo
+  margin: 0;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+// Opcional: Estilo global para los cards de Material que use tus variables
+mat-card {
+  background-color: var(--border-color) !important;
+  color: var(--text-color) !important;
+  border: 1px solid var(--text-color);
+}

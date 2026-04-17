@@ -1,0 +1,123 @@
+<div class="pos-wrapper" [ngClass]="themeService.isDarkMode() ? 'dark-theme' : 'light-theme'">
+  <div *ngIf="isLoading()" class="loading-overlay">
+    <app-loader></app-loader>
+  </div>
+
+  <ng-container *ngIf="!isLoading()">
+    <aside class="categories-column">
+      <div class="brand-mini"><mat-icon>restaurant_menu</mat-icon></div>
+      <nav class="nav-list">
+        <button *ngFor="let cat of categories()" class="cat-btn" 
+          [class.active]="selectedCategoryId() === cat.id"
+          (click)="selectCategory(cat.id)">
+          <mat-icon>label</mat-icon>
+          <span>{{ cat.name }}</span>
+        </button>
+      </nav>
+    </aside>
+
+    <main class="products-column">
+      <header class="products-header">
+        <div class="header-info">
+          <button mat-icon-button (click)="goBack()">
+            <mat-icon>arrow_back</mat-icon>
+          </button>
+          <h1>Menú de Ventas</h1>
+        </div>
+      </header>
+
+      <div class="products-grid" *ngIf="!isLoadingProducts(); else loader">
+        <mat-card *ngFor="let prod of products()" class="product-card admin-fade" (click)="addToOrder(prod)">
+          <div class="prod-img"><mat-icon>fastfood</mat-icon></div>
+          <mat-card-content>
+            <h3 class="name">{{ prod.name }}</h3>
+            <p class="price">{{ prod.price | currency:'COP':'$':'1.0-0' }}</p>
+          </mat-card-content>
+          <div class="add-hint"><mat-icon>add</mat-icon></div>
+        </mat-card>
+
+        <div class="empty-state" *ngIf="products().length === 0">
+          <mat-icon>search_off</mat-icon>
+          <p>No hay productos en esta categoría</p>
+        </div>
+      </div>
+
+      <ng-template #loader>
+        <div class="products-loader"><mat-spinner diameter="40"></mat-spinner></div>
+      </ng-template>
+    </main>
+
+    <aside class="order-column">
+      <div class="order-header">
+        <div class="table-badge">MESA {{ tableId }}</div>
+        <h2>Estado de Cuenta</h2>
+      </div>
+
+      <div class="order-items-scroll">
+        <div class="order-section" *ngIf="confirmedItems().length > 0">
+          <h3 class="section-title confirmed">
+            <mat-icon>history</mat-icon> EN PROCESO / SERVIDO
+          </h3>
+          <div class="order-item confirmed-row admin-fade" *ngFor="let item of confirmedItems()">
+            <div class="item-info">
+              <span class="qty">{{ item.quantity }}x</span>
+              <div class="name-box">
+                <span class="name">{{ item.productName }}</span>
+                <span class="status-tag" [attr.data-status]="item.status">
+                  {{ item.status === 4 ? 'Servido' : 'En Cocina' }}
+                </span>
+              </div>
+            </div>
+            <span class="price">{{ (item.price * item.quantity) | currency:'COP':'$':'1.0-0' }}</span>
+          </div>
+        </div>
+
+        <mat-divider *ngIf="confirmedItems().length > 0 && cart().length > 0" class="my-3"></mat-divider>
+
+        <div class="order-section" *ngIf="cart().length > 0">
+          <h3 class="section-title pending">
+            <mat-icon>playlist_add</mat-icon> POR CONFIRMAR
+          </h3>
+          <div class="order-item new-row admin-fade" *ngFor="let item of cart()">
+            <div class="item-info">
+              <span class="qty">{{ item.quantity }}x</span>
+              <div class="name-controls">
+                <span class="name">{{ item.name }}</span>
+                <div class="controls">
+                  <button mat-icon-button (click)="removeFromOrder(item.productId)">
+                    <mat-icon>remove_circle_outline</mat-icon>
+                  </button>
+                  <button mat-icon-button (click)="addToOrder(item)">
+                    <mat-icon>add_circle_outline</mat-icon>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <span class="price">{{ (item.price * item.quantity) | currency:'COP':'$':'1.0-0' }}</span>
+          </div>
+        </div>
+
+        <div class="empty-order" *ngIf="cart().length === 0 && confirmedItems().length === 0">
+          <mat-icon>receipt_long</mat-icon>
+          <p>Mesa sin consumos activos.</p>
+        </div>
+      </div>
+
+      <footer class="order-footer">
+        <div class="total-bar">
+          <div class="total-row">
+            <span>TOTAL ACTUAL</span>
+            <span class="amount">{{ totalOrder() | currency:'COP':'$':'1.0-0' }}</span>
+          </div>
+        </div>
+
+        <button mat-flat-button class="btn-confirm" 
+                [disabled]="cart().length === 0" 
+                (click)="confirmToKitchen()">
+          <mat-icon>send</mat-icon>
+          {{ currentOrder() ? 'ENVIAR ADICIÓN' : 'ABRIR PEDIDO' }}
+        </button>
+      </footer>
+    </aside>
+  </ng-container>
+</div>

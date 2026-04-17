@@ -1,0 +1,109 @@
+<div class="dashboard-wrapper">
+  <div *ngIf="isLoading()" class="loading-overlay">
+    <app-loader [fullScreen]="true"></app-loader>
+  </div>
+
+  <ng-container *ngIf="!isLoading()">
+    <app-navbar></app-navbar>
+
+    <main class="content-area">
+      
+      <section class="global-stats-section admin-fade">
+        <div class="section-header">
+          <h2>Indicadores Globales de la Empresa</h2>
+          <span class="date-badge">{{ today | date:'longDate' }}</span>
+        </div>
+
+        <div class="stats-overview-grid">
+          <mat-card class="kpi-card">
+            <div class="kpi-content">
+              <span class="label">Ventas Mensuales</span>
+              <h3 class="value">{{ globalStats().totalMonthly | currency:'USD':'symbol':'1.0-0' }}</h3>
+              <span class="trend up"><mat-icon>trending_up</mat-icon> +12.5%</span>
+            </div>
+          </mat-card>
+
+          <mat-card class="kpi-card">
+            <div class="kpi-content">
+              <span class="label">Rendimiento Trimestral</span>
+              <h3 class="value">{{ globalStats().totalQuarterly | currency:'USD':'symbol':'1.0-0' }}</h3>
+            </div>
+          </mat-card>
+
+          <mat-card class="kpi-card">
+            <div class="kpi-content">
+              <span class="label">Total Sedes Activas</span>
+              <h3 class="value">{{ globalStats().activeRestaurants }}</h3>
+              <span class="trend">Operando normalmente</span>
+            </div>
+          </mat-card>
+        </div>
+      </section>
+
+      <section class="charts-section admin-fade" *ngIf="restaurants().length > 0">
+        <div class="charts-grid">
+          <mat-card class="chart-card">
+            <mat-card-header>
+              <mat-card-title>Crecimiento de Ventas</mat-card-title>
+            </mat-card-header>
+            <mat-card-content class="canvas-container">
+              <canvas baseChart [data]="lineChartData" [options]="lineChartOptions" [type]="'line'"></canvas>
+            </mat-card-content>
+          </mat-card>
+
+          <mat-card class="chart-card">
+            <mat-card-header>
+              <mat-card-title>Participación por Sede</mat-card-title>
+            </mat-card-header>
+            <mat-card-content class="pie-container">
+              <canvas baseChart [data]="pieChartData" [type]="'pie'"></canvas>
+            </mat-card-content>
+          </mat-card>
+        </div>
+      </section>
+
+      <hr class="section-divider">
+
+      <section class="role-section">
+        <div class="section-header">
+          <h2>Panel Gerencial de Sedes</h2>
+          <button mat-flat-button color="primary" (click)="addRestaurant()">
+            <mat-icon>add_business</mat-icon> NUEVA SEDE
+          </button>
+        </div>
+
+        <div class="restaurant-management-grid">
+          @for (res of restaurants(); track res.ownerId) {
+          <mat-card class="res-manage-card">
+            <mat-card-header>
+              <div mat-card-avatar class="res-icon"><mat-icon>storefront</mat-icon></div>
+              <mat-card-title>{{ res.name }}</mat-card-title>
+              <mat-card-subtitle>{{ res.address }}</mat-card-subtitle>
+            </mat-card-header>
+
+            <mat-card-content>
+              <div class="quick-info">
+                <span><mat-icon>people</mat-icon> Personal Configurado</span>
+                <span><mat-icon>inventory_2</mat-icon> Productos en Menú</span>
+              </div>
+            </mat-card-content>
+
+            <mat-card-actions class="actions-footer">
+              <button mat-stroked-button (click)="manageUsers(res.ownerId)">
+                <mat-icon>groups</mat-icon> PERSONAL
+              </button>
+              <button mat-stroked-button (click)="manageProducts(res.ownerId)">
+                <mat-icon>restaurant_menu</mat-icon> MENÚ
+              </button>
+              <button mat-flat-button color="accent">
+                <mat-icon>analytics</mat-icon> REPORTES
+              </button>
+            </mat-card-actions>
+          </mat-card>
+          }
+        </div>
+      </section>
+
+    </main>
+  </ng-container>
+</div>

@@ -1,0 +1,57 @@
+<div class="login-wrapper">
+  <aside class="control-panel">
+
+    <mat-card class="clock-card">
+      <div class="clock-container">
+        <div *ngIf="isAnalog" class="analog-view">
+          <div class="hand hour" [style.transform]="hourHandStyle"></div>
+          <div class="hand min" [style.transform]="minHandStyle"></div>
+          <div class="hand sec" [style.transform]="secHandStyle"></div>
+          <div class="center-dot"></div>
+        </div>
+
+        <div *ngIf="!isAnalog" class="digital-view">
+          <h1>{{ currentTime | date: 'HH:mm:ss' }}</h1>
+          <p>{{ currentTime | date: 'EEEE, d MMMM' }}</p>
+        </div>
+      </div>
+
+      <button mat-icon-button color="primary" (click)="toggleClock()" matTooltip="Cambiar vista">
+        <mat-icon>{{ isAnalog ? 'schedule' : 'watch' }}</mat-icon>
+      </button>
+    </mat-card>
+
+    <div class="auth-form">
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Correo Electrónico</mat-label>
+        <input matInput [(ngModel)]="loginData.email" (focus)="activeInput = 'email'">
+        <mat-icon matSuffix>email</mat-icon>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Contraseña</mat-label>
+        <input matInput type="password" [(ngModel)]="loginData.password" (focus)="activeInput = 'password'">
+        <mat-icon matSuffix>lock</mat-icon>
+      </mat-form-field>
+
+      <button mat-raised-button color="accent" class="login-btn" (click)="onLogin() " [disabled]="!loginData.email || !loginData.password || isLoading" >
+        INICIAR SESIÓN
+      </button>
+
+      <div class="divider">
+        <span>¿Eres nuevo?</span>
+      </div>
+
+      <button mat-stroked-button color="primary" class="full-width" (click)="goToRegister()" [disabled]="isLoading">
+        REGISTRAR MI RESTAURANTE
+      </button>
+    </div>
+
+  </aside>
+
+  <main class="brand-panel">
+    <div class="glass-overlay">
+      <h1 class="brand-text">GourmetOS</h1>
+    </div>
+  </main>
+</div>

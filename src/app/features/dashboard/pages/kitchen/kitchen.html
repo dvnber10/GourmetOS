@@ -1,0 +1,62 @@
+<div class="kitchen-wrapper" [ngClass]="themeService.isDarkMode() ? 'dark-theme' : 'light-theme'">
+  <app-navbar></app-navbar>
+
+  <app-loader *ngIf="isLoading()" message="Sincronizando cocina..."></app-loader>
+
+  <div class="orders-grid-container" *ngIf="!isLoading()">
+    <div class="orders-grid">
+      
+      @for (comanda of sortedComandas(); track comanda.id) {
+        
+        <div class="tablet-card admin-fade" [ngClass]="getPriorityClass(comanda.createdAt)">
+          
+          <header class="card-header">
+            <div class="table-info">
+              <span class="label">MESA</span>
+              <span class="number">{{ comanda.tableNumber || comanda.tableId }}</span>
+            </div>
+            <div class="order-meta">
+              <div class="timer">
+                <mat-icon>schedule</mat-icon>
+                {{ getWaitTime(comanda.createdAt) }} min
+              </div>
+              <span class="order-id">TICKET: #{{ comanda.id }}</span>
+            </div>
+          </header>
+
+          <div class="card-content">
+            <div class="items-list">
+              @for (item of comanda.items; track item.id) {
+                <div class="kitchen-item">
+                  <div class="item-info">
+                    <div class="qty-badge">{{ item.quantity }}</div>
+                    <span class="name">{{ item.productName }}</span>
+                  </div>
+                </div>
+              }
+            </div>
+          </div>
+
+          <button class="serve-btn" (click)="serveComanda(comanda.id)">
+            <mat-icon>check_circle</mat-icon>
+            DESPACHAR TICKET
+          </button>
+
+          <footer class="card-footer">
+            <mat-icon>access_time</mat-icon>
+            <span>Entró a las {{ comanda.createdAt | date:'shortTime' }}</span>
+          </footer>
+        </div>
+      } @empty {
+        <div class="kitchen-empty">
+          <div class="empty-icon-wrapper">
+            <mat-icon>restaurant</mat-icon>
+            <mat-icon class="check-overlay">check_circle</mat-icon>
+          </div>
+          <h2>¡Cocina al día!</h2>
+          <p>No hay pedidos pendientes en este momento.</p>
+        </div>
+      }
+    </div>
+  </div>
+</div>

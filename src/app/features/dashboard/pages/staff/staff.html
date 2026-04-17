@@ -1,0 +1,64 @@
+<div class="dashboard-wrapper" [class.dark-mode]="themeService.isDarkMode()">
+
+  <div *ngIf="isLoading()" class="loading-overlay">
+    <app-loader></app-loader>
+  </div>
+
+  <ng-container *ngIf="!isLoading()">
+
+    <div>
+      <app-navbar></app-navbar>
+    </div>
+
+    <main class="content-area">
+      <div class="section-header">
+        <div class="title-group">
+          <h2>Gestión de Sucursal</h2>
+          <span class="restaurant-tag">{{ restaurantName }}</span>
+        </div>
+        <button mat-raised-button color="accent" >
+          <mat-icon>add</mat-icon> ABRIR MESA
+        </button>
+      </div>
+
+      <div class="tables-grid">
+
+        <div *ngIf="tables().length === 0" class="empty-state">
+          <mat-icon>grid_off</mat-icon>
+          <p>No hay mesas configuradas en esta sede.</p>
+        </div>
+
+        <mat-card *ngFor="let table of tables()" class="table-item" [class.occupied]="table.status === 'OCCUPIED'"
+          [class.free]="table.status === 'FREE'">
+
+          <div class="t-head">
+            <span>MESA {{ table.tableNumber }}</span>
+            <mat-icon *ngIf="table.status === 'OCCUPIED'">groups</mat-icon>
+          </div>
+
+          <div class="t-body">
+            <ng-container *ngIf="table.status === 'OCCUPIED'">
+              <span class="time">🕒 {{ table.createdAt || 'Recién' }}</span>
+              <span class="status">EN CONSUMO</span>
+            </ng-container>
+
+            <ng-container *ngIf="table.status === 'FREE'">
+              <mat-icon class="check-icon">check_circle</mat-icon>
+              <span class="status">DISPONIBLE</span>
+            </ng-container>
+          </div>
+
+          <div class="t-actions">
+            <button *ngIf="table.status === 'OCCUPIED'" mat-stroked-button  color="primary" (click)="goToTable(table.id)">
+              DETALLES
+            </button>
+            <button *ngIf="table.status === 'FREE'" mat-stroked-button color="primary" (click)="goToTable(table.id)">
+              ABRIR
+            </button>
+          </div>
+        </mat-card>
+
+      </div>
+    </main>
+  </ng-container>
+</div>
